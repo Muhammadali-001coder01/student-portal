@@ -1,0 +1,55 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Home - Student Portal{% endblock %}
+
+{% block content %}
+<div class="container hero-section">
+    <section class="hero-panel reveal">
+        <div class="hero-badge">
+            <i class="bi bi-mortarboard-fill"></i>
+        </div>
+        <div class="hero-copy">
+            <span class="eyebrow">O'qish, boshqarish, muvaffaqiyat</span>
+            <h1>Student Portalga Xush Kelibsiz!</h1>
+            <p class="hero-description">
+                O'zingizga kerakli kurslarni toping, profilingizni tartibga soling va o'quv yo'lingizni soddalashtiring.
+            </p>
+            <div class="hero-actions">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'profile' %}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-person-circle me-2"></i>Profilim
+                    </a>
+                    <a href="{% url 'course_list' %}" class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-book me-2"></i>Kurslar
+                    </a>
+                {% else %}
+                    <a href="{% url 'register' %}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-person-plus me-2"></i>Ro'yxatdan o'tish
+                    </a>
+                    <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Kirish
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <div class="features-grid mt-5">
+        <article class="feature-card reveal-card">
+            <i class="bi bi-person-check-fill"></i>
+            <h3>Ro'yxatdan o'tish</h3>
+            <p>Yangi hisob oching va o'qish sayohatingizni boshqarishni boshlang.</p>
+        </article>
+        <article class="feature-card reveal-card">
+            <i class="bi bi-book-half"></i>
+            <h3>Kurslar</h3>
+            <p>Talabalar va o''qituvchilarga doimiy kirish bilan bilimlarni kengaytiring.</p>
+        </article>
+        <article class="feature-card reveal-card">
+            <i class="bi bi-shield-lock-fill"></i>
+            <h3>Xavfsizlik</h3>
+            <p>Shaxsiy ma''lumotlaringiz himoyalangan va ishonchli saqlanadi.</p>
+        </article>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Profil - Student Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                         style="width: 80px; height: 80px;">
+                        <i class="bi bi-person-fill text-primary" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h2 class="fw-bold">{{ user.get_full_name|default:user.username }}</h2>
+                    <span class="badge 
+                        {% if user.role == 'teacher' %}bg-success
+                        {% elif user.role == 'admin' %}bg-danger
+                        {% else %}bg-primary{% endif %} fs-6">
+                        {{ user.get_role_display }}
+                    </span>
+                </div>
+
+                <table class="table table-borderless">
+                    <tbody>
+                        <tr>
+                            <td class="fw-semibold text-muted" style="width: 40%;">
+                                <i class="bi bi-at me-2"></i>Username
+                            </td>
+                            <td>{{ user.username }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold text-muted">
+                                <i class="bi bi-envelope me-2"></i>Email
+                            </td>
+                            <td>{{ user.email }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold text-muted">
+                                <i class="bi bi-person me-2"></i>Ism
+                            </td>
+                            <td>{{ user.first_name|default:"—" }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold text-muted">
+                                <i class="bi bi-person me-2"></i>Familiya
+                            </td>
+                            <td>{{ user.last_name|default:"—" }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold text-muted">
+                                <i class="bi bi-telephone me-2"></i>Telefon
+                            </td>
+                            <td>{{ user.phone_number|default:"—" }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold text-muted">
+                                <i class="bi bi-shield-check me-2"></i>Rol
+                            </td>
+                            <td>{{ user.get_role_display }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold text-muted">
+                                <i class="bi bi-calendar me-2"></i>Qo'shilgan
+                            </td>
+                            <td>{{ user.date_joined|date:"d.m.Y H:i" }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

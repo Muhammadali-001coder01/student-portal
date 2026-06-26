@@ -1,0 +1,48 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}{{ title|default:'Kurslar' }} - Student Portal{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="section-header reveal">
+        <div>
+            <span class="eyebrow">Kurslar</span>
+            <h1>{{ title|default:'Kurslar' }}</h1>
+            <p class="section-description">Barcha mavjud kurslar, tavsiflar va o'qituvchi ma'lumotlari bir joyda.</p>
+        </div>
+        {% if perms.courses.add_course %}
+            <a href="{% url 'course_create' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-2"></i>Yangi kurs qo'shish
+            </a>
+        {% endif %}
+    </div>
+
+    {% if courses %}
+        <div class="course-grid">
+            {% for course in courses %}
+                <article class="course-card reveal-card">
+                    <div class="course-card-top">
+                        <span class="course-pill">Kurs</span>
+                        <small class="course-date">{{ course.created_at|date:'d.m.Y' }}</small>
+                    </div>
+                    <h2>{{ course.title }}</h2>
+                    <p>{{ course.description|truncatewords:28 }}</p>
+                    <div class="course-meta">
+                        <span><i class="bi bi-person-badge"></i> {{ course.created_by.get_full_name|default:course.created_by.username }}</span>
+                        <span><i class="bi bi-clock"></i> {{ course.updated_at|timesince }} oldin</span>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state reveal">
+            <div class="empty-icon"><i class="bi bi-book-half"></i></div>
+            <h3>Hozircha kurslar yo'q</h3>
+            <p>Siz kurs qo'shishni boshlashingiz yoki mavjud kurslar ro'yxatini yangilashingiz mumkin.</p>
+            {% if perms.courses.add_course %}
+                <a href="{% url 'course_create' %}" class="btn btn-primary">Kurs yaratish</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
